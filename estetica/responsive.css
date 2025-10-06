@@ -1,0 +1,58 @@
+/* Estilos específicos para responsividade */
+@media (max-width: 1024px) {
+    .container {
+        width: 95%;
+    }
+    
+    .hero {
+        padding: 120px 0 80px;
+    }
+    
+    section {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h2 {
+        font-size: 1.8rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.8rem;
+    }
+    
+    .procedimentos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .hero {
+        padding: 100px 0 60px;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .btn {
+        padding: 10px 25px;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .procedimento-card {
+        padding: 1.5rem;
+    }
+}
