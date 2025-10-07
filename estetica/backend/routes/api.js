@@ -2,24 +2,23 @@ const express = require('express');
 const nodemailer = require('nodemailer');
 const router = express.Router();
 
-// Configuração do transporter de e-mail (substitua com suas credenciais)
 const transporter = nodemailer.createTransporter({
-    service: 'gmail', // ou outro serviço de e-mail
+    service: 'gmail', 
     auth: {
-        user: process.env.EMAIL_USER, // seu e-mail
-        pass: process.env.EMAIL_PASS  // sua senha de app
+        user: process.env.EMAIL_USER, 
+        pass: process.env.EMAIL_PASS  
     }
 });
 
-// Rota para receber mensagens do formulário de contato
+
 router.post('/contato', async (req, res) => {
     try {
         const { nome, email, telefone, procedimento, mensagem } = req.body;
 
-        // Configurar o e-mail
+        
         const mailOptions = {
             from: email,
-            to: process.env.EMAIL_USER, // e-mail da clínica
+            to: process.env.EMAIL_USER,
             subject: `Nova mensagem de contato - ${nome}`,
             html: `
                 <h2>Nova mensagem do site Thais Sandy</h2>
@@ -31,10 +30,10 @@ router.post('/contato', async (req, res) => {
             `
         };
 
-        // Enviar e-mail
+        
         await transporter.sendMail(mailOptions);
 
-        // Enviar e-mail de confirmação para o cliente
+        
         const confirmacaoMailOptions = {
             from: process.env.EMAIL_USER,
             to: email,
